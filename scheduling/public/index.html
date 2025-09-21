@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student: Appointment Booking</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo"><i class="fas fa-calendar-check"></i></div>
+            <h1>Therapist Scheduling System</h1>
+            <p>Book appointments and manage your schedule</p>
+            <div class="auth-buttons">
+                <a href="/therapist.html" class="btn btn-primary"><i class="fas fa-user-md"></i> Therapist Login</a>
+            </div>
+        </header>
+
+        <div class="student-view active-view">
+            <div class="tabs">
+                <button class="tab-button active" data-tab="booking"><i class="fas fa-calendar-plus"></i> Book Appointment</button>
+                <button class="tab-button" data-tab="calendar"><i class="fas fa-calendar-alt"></i> View Schedule</button>
+            </div>
+
+            <!-- Booking Form -->
+            <div id="booking" class="tab-content active">
+                <h2><i class="fas fa-calendar-plus"></i> Book Your Appointment</h2>
+                <div id="notification" class="notification"></div>
+                <div class="booking-card">
+                    <form id="booking-form">
+                        <div class="form-group">
+                            <label for="student-name"><i class="fas fa-user"></i> Your Name</label>
+                            <input type="text" id="student-name" required placeholder="Enter your full name">
+                        </div>
+                        <div class="form-group">
+                            <label for="student-email"><i class="fas fa-envelope"></i> Email Address</label>
+                            <input type="email" id="student-email" required placeholder="Enter your email address">
+                        </div>
+                        <div class="form-group">
+                            <label for="appointment-date"><i class="fas fa-calendar-day"></i> Date</label>
+                            <input type="date" id="appointment-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="appointment-time"><i class="fas fa-clock"></i> Time Slot</label>
+                            <select id="appointment-time" required>
+                                <option value="">Select a time</option>
+                                <option value="09:00">9:00 AM</option>
+                                <option value="10:00">10:00 AM</option>
+                                <option value="11:00">11:00 AM</option>
+                                <option value="12:00">12:00 PM</option>
+                                <option value="13:00">1:00 PM</option>
+                                <option value="14:00">2:00 PM</option>
+                                <option value="15:00">3:00 PM</option>
+                                <option value="16:00">4:00 PM</option>
+                                <option value="17:00">5:00 PM</option>
+                            </select>
+                        </div>
+                        <button type="submit"><i class="fas fa-calendar-check"></i> Book Appointment</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Calendar View -->
+            <div id="calendar" class="tab-content">
+                <h2><i class="fas fa-calendar-alt"></i> Weekly Schedule</h2>
+                <div class="admin-controls">
+                    <div class="form-group">
+                        <label for="view-date">Select Date to View</label>
+                        <input type="date" id="view-date">
+                    </div>
+                </div>
+                <div class="calendar" id="calendar-grid">
+                    <div class="calendar-header">
+                        <div>Time</div><div>Monday</div><div>Tuesday</div><div>Wednesday</div><div>Thursday</div><div>Friday</div><div>Saturday</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <footer><p>Therapist Scheduling System &copy; 2025. All rights reserved.</p></footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
